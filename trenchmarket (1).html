@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrenchMarket.trade - The Ultimate Memecoin Trading Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000000;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 157, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 128, 128, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 100, 100, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header {
+            background: rgba(0, 20, 20, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 255, 157, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ff9d 0%, #00d4aa 50%, #008080 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 157, 0.3);
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #a0aec0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #00ff9d;
+        }
+
+        .connect-btn {
+            background: linear-gradient(135deg, #00ff9d 0%, #008080 100%);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 12px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.6);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00ff9d 0%, #00d4aa 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 40px rgba(0, 255, 157, 0.4));
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(0, 40, 40, 0.4);
+            border: 2px solid rgba(0, 255, 157, 0.2);
+            border-radius: 16px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #00ff9d;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.4);
+            background: rgba(0, 40, 40, 0.6);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(0, 40, 40, 0.4) 0%, rgba(0, 20, 20, 0.4) 100%);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: #00ff9d;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .stat-label {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00ff9d;
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(0, 40, 40, 0.3) 0%, rgba(0, 20, 20, 0.3) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .token-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .token-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr;
+            padding: 1rem;
+            background: rgba(0, 30, 30, 0.3);
+            border-radius: 12px;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .token-item:hover {
+            background: rgba(0, 255, 157, 0.1);
+            transform: translateX(5px);
+            border-color: rgba(0, 255, 157, 0.3);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+        }
+
+        .token-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .token-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ff9d 0%, #008080 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.4);
+        }
+
+        .token-name {
+            font-weight: 600;
+        }
+
+        .token-symbol {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .price-positive {
+            color: #48bb78;
+        }
+
+        .price-negative {
+            color: #f56565;
+        }
+
+        .trading-panel {
+            background: linear-gradient(135deg, rgba(0, 40, 40, 0.3) 0%, rgba(0, 20, 20, 0.3) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .trade-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 0.8rem;
+            background: rgba(0, 30, 30, 0.3);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 12px;
+            color: #a0aec0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #00ff9d 0%, #008080 100%);
+            color: #000;
+            border-color: #00ff9d;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.4);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 30, 30, 0.4);
+            border: 2px solid rgba(0, 255, 157, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #00ff9d;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+        }
+
+        .trade-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #00ff9d 0%, #008080 100%);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+        }
+
+        .trade-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(0, 255, 157, 0.6);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(0, 40, 40, 0.3) 0%, rgba(0, 20, 20, 0.3) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff9d;
+            box-shadow: 0 10px 40px rgba(0, 255, 157, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #00ff9d;
+            text-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+        }
+
+        .feature-desc {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .notification-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .notification-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .notification-modal {
+            background: linear-gradient(135deg, rgba(0, 40, 40, 0.95) 0%, rgba(0, 20, 20, 0.95) 100%);
+            border: 2px solid rgba(0, 255, 157, 0.3);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 255, 157, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .notification-overlay.active .notification-modal {
+            transform: scale(1);
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .notification-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00ff9d 0%, #00d4aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #00ff9d;
+            font-size: 1.2rem;
+        }
+
+        .close-btn:hover {
+            background: rgba(0, 255, 157, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .notification-subtitle {
+            color: #a0aec0;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .hot-tokens-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hot-token-item {
+            display: grid;
+            grid-template-columns: auto 2fr 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(0, 30, 30, 0.4);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 12px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .hot-token-item:hover {
+            background: rgba(0, 255, 157, 0.1);
+            border-color: #00ff9d;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+        }
+
+        .hot-token-rank {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ff9d 0%, #008080 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            width: 40px;
+            text-align: center;
+        }
+
+        .hot-token-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .hot-token-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ff9d 0%, #008080 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.4);
+        }
+
+        .hot-token-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .hot-token-details p {
+            font-size: 0.85rem;
+            color: #a0aec0;
+        }
+
+        .graduated-from {
+            display: inline-block;
+            background: rgba(0, 100, 255, 0.2);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            color: #5599ff;
+            margin-left: 0.3rem;
+            border: 1px solid rgba(0, 100, 255, 0.3);
+            font-weight: 600;
+        }
+
+        .graduated-from.pumpfun {
+            background: rgba(255, 100, 200, 0.2);
+            color: #ff66cc;
+            border-color: rgba(255, 100, 200, 0.3);
+        }
+
+        .graduated-from.raydium {
+            background: rgba(100, 100, 255, 0.2);
+            color: #6666ff;
+            border-color: rgba(100, 100, 255, 0.3);
+        }
+
+        .graduated-from.meteora {
+            background: rgba(150, 100, 255, 0.2);
+            color: #9966ff;
+            border-color: rgba(150, 100, 255, 0.3);
+        }
+
+        .token-age {
+            display: inline-block;
+            background: rgba(0, 255, 157, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: #00ff9d;
+            margin-left: 0.5rem;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+        }
+
+        .hot-token-change {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #00ff9d;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+
+        .hot-token-volume {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            text-align: right;
+        }
+
+        .notification-footer {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .view-all-btn {
+            background: linear-gradient(135deg, #00ff9d 0%, #008080 100%);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+            font-size: 1rem;
+        }
+
+        .view-all-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.5);
+        }
+
+        .boost-section {
+            background: linear-gradient(135deg, rgba(0, 40, 40, 0.3) 0%, rgba(0, 20, 20, 0.3) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .boost-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .boost-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ff9d;
+        }
+
+        .boost-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .boost-card {
+            background: rgba(0, 30, 30, 0.4);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .boost-card:hover {
+            border-color: #00ff9d;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .boost-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .boost-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00ff9d 0%, #008080 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.4);
+        }
+
+        .boost-card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .boost-card-desc {
+            color: #a0aec0;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .boost-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .price-tag {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #00ff9d;
+        }
+
+        .duration {
+            color: #a0aec0;
+            font-size: 0.85rem;
+        }
+
+        .boost-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #00ff9d 0%, #008080 100%);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .boost-btn:hover {
+            box-shadow: 0 0 25px rgba(0, 255, 157, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .premium-features {
+            background: linear-gradient(135deg, rgba(0, 40, 40, 0.3) 0%, rgba(0, 20, 20, 0.3) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .premium-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            background: rgba(0, 30, 30, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 157, 0.15);
+        }
+
+        .premium-check {
+            color: #00ff9d;
+            font-size: 1.2rem;
+        }
+
+        .creator-wallet {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 40, 40, 0.95);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #a0aec0;
+            backdrop-filter: blur(10px);
+            z-index: 50;
+        }
+
+        .wallet-label {
+            color: #00ff9d;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .transparency-banner {
+            background: linear-gradient(135deg, rgba(0, 100, 100, 0.2) 0%, rgba(0, 40, 40, 0.3) 100%);
+            border: 2px solid rgba(0, 255, 157, 0.4);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .transparency-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 157, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .transparency-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .transparency-icon {
+            font-size: 2rem;
+        }
+
+        .transparency-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00ff9d 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .transparency-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .transparency-card {
+            background: rgba(0, 30, 30, 0.5);
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .transparency-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #00ff9d;
+        }
+
+        .card-description {
+            color: #a0aec0;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            color: #00ff9d;
+            font-weight: 600;
+        }
+
+        .reward-schedule {
+            background: rgba(0, 255, 157, 0.1);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            margin-top: 0.8rem;
+            border-left: 3px solid #00ff9d;
+        }
+
+        .schedule-text {
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .transparency-banner {
+                padding: 1.2rem;
+            }
+
+            .transparency-content {
+                grid-template-columns: 1fr;
+            }
+
+            .creator-wallet {
+                bottom: 10px;
+                right: 10px;
+                font-size: 0.7rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hot-token-item {
+                grid-template-columns: auto 1fr;
+                gap: 0.5rem;
+            }
+
+            .hot-token-volume {
+                grid-column: 2;
+                text-align: left;
+                margin-top: 0.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .token-item {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hot Tokens Notification -->
+    <div class="notification-overlay active" id="hotTokensNotification">
+        <div class="notification-modal">
+            <div class="notification-header">
+                <div class="notification-title">🔥 Hot Tokens - Last Hour</div>
+                <div class="close-btn" onclick="closeNotification()">×</div>
+            </div>
+            <div class="notification-subtitle">
+                Newly graduated tokens from Pump.fun, Raydium & Meteora - migrated in the last 6 hours
+            </div>
+            <div class="hot-tokens-list" id="hotTokensList">
+                <!-- Hot tokens will be generated here -->
+            </div>
+            <div class="notification-footer">
+                <button class="view-all-btn" onclick="closeNotification()">Start Trading</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="logo">💎 TrenchMarket.trade</div>
+        <nav class="nav">
+            <a href="#" class="nav-link">Trade</a>
+            <a href="#" class="nav-link">Portfolio</a>
+            <a href="#" class="nav-link">Analytics</a>
+            <a href="#" class="nav-link">Alerts</a>
+            <button class="connect-btn" onclick="connectWallet()">Connect Wallet</button>
+        </nav>
+    </div>
+
+    <div class="main-container">
+        <div class="hero">
+            <h1>Trade Memecoins Like a Pro</h1>
+            <p>The fastest, most advanced memecoin DEX aggregator with real-time analytics and copy trading</p>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Search for any token by name, symbol, or address..." id="searchInput">
+        </div>
+
+        <!-- Transparency Banner -->
+        <div class="transparency-banner">
+            <div class="transparency-header">
+                <div class="transparency-icon">🔐</div>
+                <div class="transparency-title">Platform Transparency & Rewards</div>
+            </div>
+            <div class="transparency-content">
+                <div class="transparency-card">
+                    <div class="transparency-card-header">
+                        <div class="card-icon">💰</div>
+                        <div class="card-title">Fee Distribution</div>
+                    </div>
+                    <div class="card-description">
+                        <span class="highlight">50% of all platform fees</span> are automatically injected back into the top performing tokens every 12 hours. This creates liquidity rewards for the best projects and benefits all holders.
+                    </div>
+                    <div class="reward-schedule">
+                        <div class="schedule-text">⏰ Next distribution in: 8h 23m</div>
+                    </div>
+                </div>
+
+                <div class="transparency-card">
+                    <div class="transparency-card-header">
+                        <div class="card-icon">🎯</div>
+                        <div class="card-title">Token Eligibility</div>
+                    </div>
+                    <div class="card-description">
+                        Only tokens <span class="highlight">migrated within the 12-hour timeframe</span> qualify for rewards. This ensures fresh, active projects receive liquidity boosts and encourages migration to our platform.
+                    </div>
+                    <div class="reward-schedule">
+                        <div class="schedule-text">✓ Migration window resets every 12h</div>
+                    </div>
+                </div>
+
+                <div class="transparency-card">
+                    <div class="transparency-card-header">
+                        <div class="card-icon">🏆</div>
+                        <div class="card-title">Top Trader Rewards</div>
+                    </div>
+                    <div class="card-description">
+                        Weekly leaderboard rewards the <span class="highlight">top traders with bonus SOL</span> and exclusive perks. Trade volume, profitability, and consistency all factor into rankings.
+                    </div>
+                    <div class="reward-schedule">
+                        <div class="schedule-text">🎁 Weekly payout: 4d 12h remaining</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boost & Premium Services Section -->
+        <div class="boost-section">
+            <div class="boost-header">
+                <div class="boost-title">🚀 Boost Your Token</div>
+            </div>
+            <div class="boost-grid">
+                <div class="boost-card" onclick="purchaseBoost('trending', 0.5)">
+                    <div class="boost-card-header">
+                        <div class="boost-icon">🔥</div>
+                        <div class="boost-card-title">Trending Boost</div>
+                    </div>
+                    <div class="boost-card-desc">Feature your token in the trending section with priority placement</div>
+                    <div class="boost-price">
+                        <div class="price-tag">0.5 SOL</div>
+                        <div class="duration">24 hours</div>
+                    </div>
+                    <button class="boost-btn">Activate Boost</button>
+                </div>
+
+                <div class="boost-card" onclick="purchaseBoost('banner', 1.5)">
+                    <div class="boost-card-header">
+                        <div class="boost-icon">🎨</div>
+                        <div class="boost-card-title">Custom Banner</div>
+                    </div>
+                    <div class="boost-card-desc">Upload custom banner and logo for your token page</div>
+                    <div class="boost-price">
+                        <div class="price-tag">1.5 SOL</div>
+                        <div class="duration">Permanent</div>
+                    </div>
+                    <button class="boost-btn">Customize</button>
+                </div>
+
+                <div class="boost-card" onclick="purchaseBoost('spotlight', 2.0)">
+                    <div class="boost-card-header">
+                        <div class="boost-icon">⭐</div>
+                        <div class="boost-card-title">Spotlight</div>
+                    </div>
+                    <div class="boost-card-desc">Top banner placement with glow effects and premium badge</div>
+                    <div class="boost-price">
+                        <div class="price-tag">2.0 SOL</div>
+                        <div class="duration">48 hours</div>
+                    </div>
+                    <button class="boost-btn">Get Spotlight</button>
+                </div>
+
+                <div class="boost-card" onclick="purchaseBoost('verified', 3.0)">
+                    <div class="boost-card-header">
+                        <div class="boost-icon">✓</div>
+                        <div class="boost-card-title">Verified Badge</div>
+                    </div>
+                    <div class="boost-card-desc">Official verification checkmark and priority listing</div>
+                    <div class="boost-price">
+                        <div class="price-tag">3.0 SOL</div>
+                        <div class="duration">Permanent</div>
+                    </div>
+                    <button class="boost-btn">Get Verified</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="premium-features">
+            <div class="boost-title">Premium Features Include:</div>
+            <div class="premium-grid">
+                <div class="premium-item">
+                    <span class="premium-check">✓</span>
+                    <span>Real-time price alerts</span>
+                </div>
+                <div class="premium-item">
+                    <span class="premium-check">✓</span>
+                    <span>Advanced analytics dashboard</span>
+                </div>
+                <div class="premium-item">
+                    <span class="premium-check">✓</span>
+                    <span>Whale wallet tracking</span>
+                </div>
+                <div class="premium-item">
+                    <span class="premium-check">✓</span>
+                    <span>Custom token metadata</span>
+                </div>
+                <div class="premium-item">
+                    <span class="premium-check">✓</span>
+                    <span>Priority customer support</span>
+                </div>
+                <div class="premium-item">
+                    <span class="premium-check">✓</span>
+                    <span>Social media integration</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">24h Volume</div>
+                <div class="stat-value">$2.4B</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Active Traders</div>
+                <div class="stat-value">48.2K</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Tokens</div>
+                <div class="stat-value">12,847</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Avg Response</div>
+                <div class="stat-value">0.3s</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-title">
+                    <span>🔥 Trending Memecoins</span>
+                    <span style="font-size: 0.9rem; color: #a0aec0;">Last 24h</span>
+                </div>
+                <div class="token-list" id="tokenList">
+                    <!-- Tokens will be generated here -->
+                </div>
+            </div>
+
+            <div class="trading-panel">
+                <div class="card-title">Quick Trade</div>
+                <div class="trade-tabs">
+                    <button class="tab active" onclick="setTradeMode('buy')">Buy</button>
+                    <button class="tab" onclick="setTradeMode('sell')">Sell</button>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">You Pay</label>
+                    <input type="text" class="input-field" placeholder="0.0" id="payAmount">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">You Receive</label>
+                    <input type="text" class="input-field" placeholder="0.0" id="receiveAmount">
+                </div>
+                <button class="trade-btn" onclick="executeTrade()">Execute Trade</button>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Lightning Fast</div>
+                <div class="feature-desc">Execute trades in milliseconds with our optimized routing engine</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <div class="feature-title">Advanced Analytics</div>
+                <div class="feature-desc">Real-time charts, whale tracking, and smart money alerts</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Copy Trading</div>
+                <div class="feature-desc">Follow top traders and replicate their strategies automatically</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">Secure & Safe</div>
+                <div class="feature-desc">Non-custodial trading with multi-sig security protocols</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Creator Wallet Display -->
+    <div class="creator-wallet">
+        <span class="wallet-label">Creator:</span>
+        <span>6PzX3...voR2Lo</span>
+    </div>
+
+    <script>
+        const CREATOR_WALLET = '6PzX3RjHzczz1UspFTeD19c2KZu5XQJvjZtnjdvoR2Lo';
+        const tokens = [
+            { name: 'Solana Pepe', symbol: 'SPEPE', price: '$0.00000123', change: '+24.5%', volume: '$45.2M', positive: true },
+            { name: 'Wojak Classic', symbol: 'WOJAK', price: '$0.0034', change: '+18.2%', volume: '$12.8M', positive: true },
+            { name: 'Solhat', symbol: 'SOLHAT', price: '$2.34', change: '-5.3%', volume: '$89.1M', positive: false },
+            { name: 'Bonk Inu', symbol: 'BONK', price: '$0.000012', change: '+31.7%', volume: '$23.4M', positive: true },
+            { name: 'SolMoon', symbol: 'SMOON', price: '$0.000008', change: '+12.1%', volume: '$156.2M', positive: true },
+            { name: 'TrenchCoin', symbol: 'TRENCH', price: '$0.000034', change: '-2.8%', volume: '$34.5M', positive: false },
+        ];
+
+        const hotTokens = [
+            { rank: 1, name: 'SolTurbo', symbol: 'STURBO', change: '+847%', volume: '$2.3M', price: '$0.00045', age: '3h ago', platform: 'pumpfun' },
+            { rank: 2, name: 'TrenchRocket', symbol: 'TROCK', change: '+623%', volume: '$5.1M', price: '$0.0012', age: '5h ago', platform: 'raydium' },
+            { rank: 3, name: 'SolanaGains', symbol: 'SGAIN', change: '+456%', volume: '$8.7M', price: '$0.000089', age: '4h ago', platform: 'meteora' },
+            { rank: 4, name: 'DiamondSol', symbol: 'DSOL', change: '+389%', volume: '$3.2M', price: '$0.0067', age: '2h ago', platform: 'pumpfun' },
+            { rank: 5, name: 'TrenchShot', symbol: 'TSHOT', change: '+312%', volume: '$4.5M', price: '$0.00156', age: '6h ago', platform: 'raydium' },
+        ];
+
+        function renderHotTokens() {
+            const platformLabels = {
+                'pumpfun': 'Pump.fun',
+                'raydium': 'Raydium',
+                'meteora': 'Meteora'
+            };
+            
+            const hotTokensList = document.getElementById('hotTokensList');
+            hotTokensList.innerHTML = hotTokens.map(token => `
+                <div class="hot-token-item">
+                    <div class="hot-token-rank">#${token.rank}</div>
+                    <div class="hot-token-info">
+                        <div class="hot-token-icon">${token.symbol[0]}</div>
+                        <div class="hot-token-details">
+                            <h4>
+                                ${token.name} 
+                                <span class="token-age">🆕 ${token.age}</span>
+                            </h4>
+                            <p>
+                                ${token.symbol} · ${token.price}
+                                <span class="graduated-from ${token.platform}">
+                                    ${platformLabels[token.platform]}
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="hot-token-change">${token.change}</div>
+                    <div class="hot-token-volume">Vol: ${token.volume}</div>
+                </div>
+            `).join('');
+        }
+
+        function closeNotification() {
+            const notification = document.getElementById('hotTokensNotification');
+            notification.classList.remove('active');
+        }
+
+        function purchaseBoost(boostType, amount) {
+            const boostNames = {
+                'trending': 'Trending Boost',
+                'banner': 'Custom Banner',
+                'spotlight': 'Spotlight',
+                'verified': 'Verified Badge'
+            };
+
+            alert(`🚀 ${boostNames[boostType]} Purchase\n\nAmount: ${amount} SOL\nCreator Wallet: ${CREATOR_WALLET}\n\nIn production, this would:\n1. Connect to your Solana wallet\n2. Show transaction preview\n3. Send ${amount} SOL to creator wallet\n4. Activate your boost immediately\n5. Provide customization options for banners/images\n\nPayment goes directly to the TrenchMarket.trade creator!`);
+        }
+
+        function renderTokens() {
+            const tokenList = document.getElementById('tokenList');
+            tokenList.innerHTML = tokens.map(token => `
+                <div class="token-item" onclick="selectToken('${token.symbol}')">
+                    <div class="token-info">
+                        <div class="token-icon">${token.symbol[0]}</div>
+                        <div>
+                            <div class="token-name">${token.name}</div>
+                            <div class="token-symbol">${token.symbol}</div>
+                        </div>
+                    </div>
+                    <div>${token.price}</div>
+                    <div class="${token.positive ? 'price-positive' : 'price-negative'}">${token.change}</div>
+                    <div style="color: #a0aec0;">${token.volume}</div>
+                </div>
+            `).join('');
+        }
+
+        function connectWallet() {
+            alert('Wallet connection feature coming soon! This will integrate with MetaMask, Phantom, and other Web3 wallets.');
+        }
+
+        function setTradeMode(mode) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function selectToken(symbol) {
+            alert(`Selected ${symbol} for trading. Full token details and trading interface will load here.`);
+        }
+
+        function executeTrade() {
+            const payAmount = document.getElementById('payAmount').value;
+            const receiveAmount = document.getElementById('receiveAmount').value;
+            
+            if (!payAmount || !receiveAmount) {
+                alert('Please enter both pay and receive amounts');
+                return;
+            }
+            
+            alert(`Trade execution simulated! In production, this would:\n- Route through best DEX\n- Show gas estimates\n- Request wallet signature\n- Execute swap on-chain`);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            if (search) {
+                console.log(`Searching for: ${search}`);
+            }
+        });
+
+        // Initialize
+        renderHotTokens();
+        renderTokens();
+    </script>
+</body>
+</html>
